@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dncui6cwnjhy"]
+
+[ext_resource type="Texture2D" uid="uid://b3om83w1a86kq" path="res://Sprites/elementos de mundo/alma.png" id="1_tc7d2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xhim6"]
+radius = 219.0
+height = 514.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Alma" type="Sprite2D" parent="."]
+position = Vector2(481, 268)
+texture = ExtResource("1_tc7d2")
+
+[node name="Area2D" type="Area2D" parent="Alma"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Alma/Area2D"]
+shape = SubResource("CapsuleShape2D_xhim6")

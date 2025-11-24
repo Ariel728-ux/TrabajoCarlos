@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://5gtc5iqqbg2q"]
+
+[ext_resource type="Script" uid="uid://bwgcwg6iymb2v" path="res://Scripts/animado.gd" id="1_6ys1q"]
+[ext_resource type="Texture2D" uid="uid://bq5cyyiomo2yj" path="res://Sprites/Animacion_duende_caminando/animacion_quieto.png" id="2_7dbtj"]
+[ext_resource type="Texture2D" uid="uid://ch2hpctmkemh" path="res://Sprites/Animacion_duende_caminando/animacion_movimiento1.png" id="4_ank2o"]
+[ext_resource type="Texture2D" uid="uid://bp4gu2ajstcpl" path="res://Sprites/Animacion_duende_caminando/animacion_movimiento2.png" id="5_2g103"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2btya"]
+radius = 242.0
+height = 780.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2g103"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7dbtj")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_2g103")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ank2o")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ys1q"]
+size = Vector2(539, 816)
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["Personaje"]]
+position = Vector2(442, 177)
+script = ExtResource("1_6ys1q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-76, 33)
+shape = SubResource("CapsuleShape2D_2btya")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5, -20)
+sprite_frames = SubResource("SpriteFrames_2g103")
+animation = &"walk"
+frame_progress = 0.33684772
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-74.5, 30)
+shape = SubResource("RectangleShape2D_6ys1q")

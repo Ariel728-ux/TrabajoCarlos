@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://dm1y342qid1wn"]
+
+[ext_resource type="PackedScene" uid="uid://5gtc5iqqbg2q" path="res://escenas/character_body_2d.tscn" id="1_pnaj5"]
+[ext_resource type="PackedScene" uid="uid://dldgfi4xj04ou" path="res://escenas/TileMap.tscn" id="2_54h58"]
+[ext_resource type="PackedScene" uid="uid://2ui0ddjfsptk" path="res://escenas/perro.tscn" id="4_gm252"]
+[ext_resource type="Texture2D" uid="uid://cwqexts1lpuk0" path="res://Sprites/Qrs/monke.png" id="4_ugndd"]
+[ext_resource type="Texture2D" uid="uid://btolisp54ov1a" path="res://Sprites/elementos de mundo/llave.png" id="5_lis68"]
+[ext_resource type="PackedScene" uid="uid://dn4kidua1tjfg" path="res://escenas/moneda.tscn" id="7_x5fyk"]
+
+[node name="Node2D" type="Node2D" groups=["mundo"]]
+
+[node name="Monke" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-6686, 2239.9995)
+scale = Vector2(1.909292, 1.8606197)
+texture = ExtResource("4_ugndd")
+
+[node name="Node2D" parent="." instance=ExtResource("2_54h58")]
+position = Vector2(509, -138)
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_pnaj5")]
+position = Vector2(565, -45)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+zoom = Vector2(0.1, 0.1)
+
+[node name="Node2D2" parent="." instance=ExtResource("4_gm252")]
+position = Vector2(465, -3754)
+
+[node name="Llave" type="Sprite2D" parent="."]
+position = Vector2(510, -4488)
+scale = Vector2(1.46, 1.66)
+texture = ExtResource("5_lis68")
+
+[node name="Area2D" type="Area2D" parent="Llave"]
+
+[node name="Node2D3" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-5275, -880)
+
+[node name="Node2D4" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-5263, 73)
+
+[node name="Node2D5" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-5228, 967)
+
+[node name="Node2D6" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-4310, 1003)
+
+[node name="Node2D7" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-4274, 73)
+
+[node name="Node2D8" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-4286, -892)
+
+[node name="Node2D9" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-3333, -916)
+
+[node name="Node2D10" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-3321, 73)
+
+[node name="Node2D11" parent="." instance=ExtResource("7_x5fyk")]
+position = Vector2(-3357, 979)
